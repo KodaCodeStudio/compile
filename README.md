@@ -1,23 +1,23 @@
-# BOYA Route for Windows
+# Boya Desk 2.0 for Windows x64
 
-**For the Latitude 5480 with a combined Realtek Speakers / Headphones output**, keep the laptop audio jack empty. Connect the BY-M1 to a USB sound adapter with a microphone-capable CTIA headset socket. Use Headset mode on that adapter if prompted. A headphone-only dongle cannot capture audio. Test the input meter in Windows Sound settings before installing.
+[Download the single NSIS installer](https://github.com/KodaCodeStudio/compile/raw/refs/heads/main/BoyaDesk-Setup.exe)
 
-The laptop's headset mode can electrically switch playback away from its speakers while Windows still shows the same output. This utility cannot override that switch or force jack recognition. If the driver exposes independent speakers and a jack mic, you can use those directly. A plain analog plug supplies no unique BOYA identifier.
+SHA-256 `201BB26F603289CC7ACE481216336653242994AF04789636B22900DCED61CF2F`
 
-## Install
+Run BoyaDesk-Setup.exe under your own account. It installs a native Rust background worker and a .NET Framework control panel. No ISO or separate Rust installation is needed. The installer is unsigned. Earlier BoyaRoute ISO and ZIP builds are superseded.
 
-1. Download [BoyaRoute.iso](https://github.com/KodaCodeStudio/compile/raw/refs/heads/main/BoyaRoute.iso) and double-click to mount it, or extract BoyaRoute.zip. This is a data disc, not bootable Windows media. The executables are unsigned. Source and build steps are included.
-2. Run Check.cmd. Confirm your external input is active. The check reads device status and does not record sound.
-3. Run Install.cmd. Pick the adapter microphone, then the laptop's Realtek speakers. Type YES. Use a dedicated adapter and unplug the USB end when finished if the input remains present without the mic.
-4. Set apps to use system defaults. Play a quiet test sound and speak into the BOYA while checking the input meter. Restart apps that hold a previous device open. Eject the ISO after installation.
-5. Run Remove.cmd from the package to stop the worker and remove login startup. If needed, reselect your previous defaults in Sound settings.
+## Use
 
-## Behavior
+Choose Headset if your jack requires it. The installer migrates the previous BoyaRoute device pair and disables its login entry when recognized. Otherwise it looks for Realtek speakers and Jack Mic. Check the selected pair and choose Apply + auto-start if you want to change it. Use Refresh to discover newly added adapters. Pause stops automatic routing and removes its login entry. Closing the panel leaves routing active.
 
-A per-user background process starts immediately and at sign-in via HKCU Run. It polls Core Audio about every 1.2 seconds. When both selected endpoint IDs become active it sets playback and recording defaults for console, multimedia and communications during a short settling period. This can replace virtual cable defaults. It leaves later manual changes alone. On disconnect or removal it attempts to restore still-available prior defaults it changed, if still selected. Windows may switch defaults before the worker sees the event. Reconfigure after device ID changes. No administrator rights, kernel driver, service changes, microphone recording or network connection are required.
+When both devices are active, the worker selects all Windows default playback and capture roles, including communications. This can replace virtual cable defaults. It checks about every 650 ms and allows manual changes after a short settling period. On disconnect or pause, it attempts to restore available previous defaults it changed. Per-app overrides still apply. The worker does not record audio. The panel reads peak levels and offers volume, mute, a Windows system sound test and links to Windows audio tools. The test may be silent if system sounds are disabled.
 
-Settings and last status are in %LOCALAPPDATA%\\BoyaRoute. Windows PolicyConfig is undocumented and may change. If routing fails, check the defaults manually. Missing jack prompts can also involve disabled Waves or Realtek services. Restoring prompts does not split a combined output.
+## Shared jacks
 
-## Build
+An analog mic has no unique BOYA ID. The worker matches Windows device IDs. If Speakers / Headphones is the only Realtek playback device, the driver may divert sound inside the codec while Windows reports success. The router cannot split that path, change jack wiring, or guarantee speaker playback. Check the microphone meter while speaking and listen at low volume. If the laptop goes silent, keep the laptop jack empty and use a USB adapter with a microphone-capable CTIA headset input. Choose its mic and the laptop Realtek output in Boya Desk. If the adapter always reports an active input, disconnect the USB end to trigger restoration.
 
-On Windows with .NET Framework 4.x and Python 3, install pycdlib 1.23.0 with pip and run python build.py. The build compiles the setup console and windowless worker, runs a read-only endpoint check and verifies every packaged file.
+## Maintenance
+
+Close the panel before uninstalling through Windows Installed Apps. Removal restores a recognized previous router login entry if its files are still present. Configuration lives in %LOCALAPPDATA%\\BoyaDesk. No system services or kernel drivers are modified. The worker uses undocumented IPolicyConfig for default changes.
+
+Build on Windows x64 with Rust stable, NSIS 3 and .NET Framework 4.x. Run desktop/build.ps1. On a machine with active playback and capture, use BoyaDesk-Setup.exe /S /VERIFY to extract to a temporary folder and probe both programs without installing. This checks API access, not acoustic playback.
