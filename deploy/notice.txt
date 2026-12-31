@@ -1,0 +1,7 @@
+MiD Fixer 0.1.0 | Windows 11 x64 hardware evaluation
+
+The service tries to use built-in speakers with an active analog headset microphone on compatible audio drivers. It cannot force a vendor's Headset mode, identify the BOYA brand, or override a physical speaker cutoff.
+
+An ordinary wired headset can look identical. Audio intended for private listening could play aloud. Test in a private location first. Unsupported driver layouts receive no routing changes.
+
+Remove MiD Fixer from Installed apps to stop and unregister the service.

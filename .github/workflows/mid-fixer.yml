@@ -1,0 +1,54 @@
+name: MiD Fixer Windows setup
+on:
+  push:
+    branches: [mid-fixer, main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  setup:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build static runtime x64 service
+        run: cmake -S . -B build -A x64
+      - run: cmake --build build --config Release --parallel
+      - run: ctest --test-dir build -C Release --output-on-failure
+      - name: Package single setup executable
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $iscc)) {
+            choco install innosetup --version=6.4.3 -y --no-progress
+            if ($LASTEXITCODE) { throw 'Inno Setup installation failed' }
+          }
+          & $iscc deploy\setup.iss
+          if ($LASTEXITCODE) { throw 'Installer compilation failed' }
+          Get-FileHash dist\MiD-Fixer-Setup.exe -Algorithm SHA256 | Format-List
+      - name: Verify unattended registration, startup and removal
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function Invoke-SetupAndCheck([string]$Path) {
+            $p = Start-Process -FilePath $Path -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-' -PassThru -Wait
+            if ($p.ExitCode -ne 0) { throw "Setup returned $($p.ExitCode)" }
+          }
+          if ((Get-Service AudioEndpointBuilder).StartType -eq "Disabled") { Set-Service AudioEndpointBuilder -StartupType Manual }
+          Start-Service AudioEndpointBuilder
+          Invoke-SetupAndCheck '.\dist\MiD-Fixer-Setup.exe'
+          $service = Get-Service MiDFixer
+          $service.WaitForStatus('Running',[TimeSpan]::FromSeconds(30))
+          $service.Dispose()
+          $info = Get-CimInstance Win32_Service -Filter "Name='MiDFixer'"
+          if ($info.StartMode -ne 'Auto' -or $info.StartName -ne 'NT AUTHORITY\LocalService') { throw 'Unexpected service config' }
+          Invoke-SetupAndCheck "$env:ProgramFiles\MiD Fixer\unins000.exe"
+          if (Get-Service MiDFixer -ErrorAction SilentlyContinue) { throw 'Uninstall failed' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MiD-Fixer-Windows-11-x64
+          path: dist/MiD-Fixer-Setup.exe
+          if-no-files-found: error
+          compression-level: 0
