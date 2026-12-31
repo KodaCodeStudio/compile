@@ -42,6 +42,8 @@ jobs:
           $service = Get-Service MiDFixer
           $service.WaitForStatus('Running',[TimeSpan]::FromSeconds(30))
           $service.Dispose()
+          $delay = Get-ItemPropertyValue 'HKLM:\SYSTEM\CurrentControlSet\Services\MiDFixer' -Name DelayedAutoStart
+          if ($delay -ne 1) { throw 'Delayed auto start not set' }
           $info = Get-CimInstance Win32_Service -Filter "Name='MiDFixer'"
           if ($info.StartMode -ne 'Auto' -or $info.StartName -ne 'NT AUTHORITY\LocalService') { throw 'Unexpected service config' }
           Invoke-SetupAndCheck "$env:ProgramFiles\MiD Fixer\unins000.exe"
