@@ -1,0 +1,112 @@
+{
+  "c2me-fabric": {
+    "path": "mods/c2me-fabric-mc1.21.1-0.4.0-alpha.0.30.jar",
+    "hashes": {
+      "sha512": "6fa50f7d626c0d0f9b877c76a2b176d8d22db17bf0530aa07ddd2a7d2f65a6328eb5326376aa28ae474d6c08610842c975548db4efc253f8386fdaefc60e08db",
+      "sha1": "7ce266eb1d7ff617751ed1f0ebb203662ed641b3"
+    },
+    "downloads": [
+      "https://cdn.modrinth.com/data/VSNURh3q/versions/KxcgERSN/c2me-fabric-mc1.21.1-0.4.0-alpha.0.30.jar"
+    ],
+    "fileSize": 3810456
+  },
+  "distanthorizons": {
+    "path": "mods/DistantHorizons-3.5.0-1.21.1-fabric-neoforge.jar",
+    "hashes": {
+      "sha1": "796018fcae060183766e11ae803f8064c722b9e3",
+      "sha512": "0d939a77f8431c2c609617633b13c7fd9bc407c2a1c5fd73b8362e55c64705544e7bd2d0944f5c2069fce7cd081f7334f4e5a231cdc5cdaf156b7420e83e130b"
+    },
+    "downloads": [
+      "https://cdn.modrinth.com/data/uCdwusMi/versions/tEprc6zx/DistantHorizons-3.5.0-1.21.1-fabric-neoforge.jar"
+    ],
+    "fileSize": 30336220
+  },
+  "dynamic-fps": {
+    "path": "mods/dynamic-fps-3.11.4+minecraft-1.21.0-fabric.jar",
+    "hashes": {
+      "sha1": "c0ee92c6d8a48e077aa9b02f3470619eab17d59c",
+      "sha512": "42c7043517889274f2932f257a78d0a67c22f2bebb1385ab4d0ba7936da2163e907d63f22bfeed5126342b568ddf4d7bc576ab6e76401a07d20a4978ba61bf20"
+    },
+    "downloads": [
+      "https://cdn.modrinth.com/data/LQ3K71Q1/versions/GBH14HiF/dynamic-fps-3.11.4%2Bminecraft-1.21.0-fabric.jar"
+    ],
+    "fileSize": 217532
+  },
+  "fabric-api": {
+    "path": "mods/fabric-api-0.116.19+1.21.1.jar",
+    "hashes": {
+      "sha1": "4f99f687dd94ef664b6c43f7ad038f1cf861e8cf",
+      "sha512": "f63299c1af20f56938b34cfdd800dceb867906cd02c4c9ff05181c5f2bf4b4511febe4e0ff47541ed22684db560974b4de93952c11cc5ea77165a7c614f26b82"
+    },
+    "downloads": [
+      "https://cdn.modrinth.com/data/P7dR8mSH/versions/xAFIszFy/fabric-api-0.116.19%2B1.21.1.jar"
+    ],
+    "fileSize": 2453994
+  },
+  "ferrite-core": {
+    "path": "mods/ferritecore-7.0.3-fabric.jar",
+    "hashes": {
+      "sha1": "a8a6a34fcda177da2828cedef44e0e538cf78aad",
+      "sha512": "3ad31620fac4ff44327dc7dedbe162b2d978f3f246dc16255a6e400ce9592a0d326fe36a626f3c1bf30a11f813093cbb4dcc107af039cff724d0cdf648541fdf"
+    },
+    "downloads": [
+      "https://cdn.modrinth.com/data/uXXizFIs/versions/sOzRw3CG/ferritecore-7.0.3-fabric.jar"
+    ],
+    "fileSize": 123450
+  },
+  "krypton": {
+    "path": "mods/krypton-0.2.8.jar",
+    "hashes": {
+      "sha1": "73e792eb5f120787becda4b87b6ff18b26caea50",
+      "sha512": "5f8cf96c79bfd4d893f1d70da582e62026bed36af49a7fa7b1e00fb6efb28d9ad6a1eec147020496b4fe38693d33fe6bfcd1eebbd93475612ee44290c2483784"
+    },
+    "downloads": [
+      "https://cdn.modrinth.com/data/fQEb0iXm/versions/Acz3ttTp/krypton-0.2.8.jar"
+    ],
+    "fileSize": 161045
+  },
+  "lithium": {
+    "path": "mods/lithium-fabric-0.15.4+mc1.21.1.jar",
+    "hashes": {
+      "sha1": "7d82a004403b7780d4443d8e40361a55cfd0ae63",
+      "sha512": "182064b00e6315e2255b857eaab8eb759e6b042ebd4cc8b855ff0d93f875a5a7188fac49f878d7b29d4ef7e6b6341190ad7f6f6f39f4a6d2c62003468b08e4c6"
+    },
+    "downloads": [
+      "https://cdn.modrinth.com/data/gvQqBUqZ/versions/N08Z8wog/lithium-fabric-0.15.4%2Bmc1.21.1.jar"
+    ],
+    "fileSize": 797454
+  },
+  "modernfix": {
+    "path": "mods/modernfix-fabric-5.25.1+mc1.21.1.jar",
+    "hashes": {
+      "sha512": "dc67d6e023e1fcdeaf7837917c477cba212c611dfc2463c6ea021319c644087c79b477e0ea8194e113ddd7332fd5c6d82baa47c291eaac7f4a86252507b4e19f",
+      "sha1": "4ab39e9c736e7204146792c545ec5b29fc0a3872"
+    },
+    "downloads": [
+      "https://cdn.modrinth.com/data/nmDcB62a/versions/NnNX8LBn/modernfix-fabric-5.25.1%2Bmc1.21.1.jar"
+    ],
+    "fileSize": 471258
+  },
+  "noisium": {
+    "path": "mods/noisium-fabric-2.3.0+mc1.21-1.21.1.jar",
+    "hashes": {
+      "sha1": "642a672cfc60ff1e1262a39d7e160b1381c5120c",
+      "sha512": "606ba78cf7f30d99e417c96aa042f600c1b626ed9c783919496d139de650013f1434fcf93545782e3889660322837ce6e85530d9e1a5cc20f9ad161357ede43e"
+    },
+    "downloads": [
+      "https://cdn.modrinth.com/data/KuNKN7d2/versions/4sGQgiu2/noisium-fabric-2.3.0%2Bmc1.21-1.21.1.jar"
+    ],
+    "fileSize": 216183
+  },
+  "sodium": {
+    "path": "mods/sodium-fabric-0.8.15+mc1.21.1.jar",
+    "hashes": {
+      "sha512": "76c151defafcee9aedcdfaee142bc9ca426bd2b2cccd15994e10c5a4ed8d7e0c3e2b38466cd3b4810d125908a091576f6e5e9908be016dc62fb6c23843e4f8a0",
+      "sha1": "b3010f80fdc0d2b152bdf8185a614b55a910a455"
+    },
+    "downloads": [
+      "https://cdn.modrinth.com/data/AANobbMI/versions/P6SEPTir/sodium-fabric-0.8.15%2Bmc1.21.1.jar"
+    ],
+    "fileSize": 1578370
+  }
+}

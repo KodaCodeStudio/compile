@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "koda_velocity",
+  "version": "0.1.0+1.21.1",
+  "name": "Koda Velocity",
+  "description": "Experimental visibility, spawn, particle, chunk priority and resolution controls.",
+  "environment": "*",
+  "mixins": ["koda-velocity.mixins.json"],
+  "depends": {"minecraft": "1.21.1", "fabricloader": ">=0.16.14", "java": ">=21"}
+}

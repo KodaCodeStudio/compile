@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "package": "dev.koda.velocity.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["SpawnMixin","SpawnerMixin"],
+  "client": ["WorldMixin","FrameMixin","BufferMixin","ParticleMixin","EntityMixin","BlockMixin","ChunkMixin"],
+  "injectors": {"defaultRequire": 1}
+}

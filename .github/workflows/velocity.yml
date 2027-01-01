@@ -1,0 +1,33 @@
+name: Koda Velocity Fabric 1.21.1
+on:
+  push:
+    paths: ['velocity/**', '.github/workflows/velocity.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: velocity
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.12.1'
+      - run: gradle --no-daemon clean build --stacktrace
+      - run: python3 pack.py
+      - run: cd build/libs && sha256sum *.jar *.mrpack > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Koda-Velocity-1.21.1
+          path: velocity/build/libs/
+          if-no-files-found: error
